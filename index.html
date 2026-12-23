@@ -1,93 +1,147 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"><link rel="icon" href="icons/icon-192.png">
-<title>محاكي الشبكات والألياف الضوئية</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<header><div class="hd"><div><h1>محاكي الشبكات والألياف الضوئية (FTTH)</h1><p>ميزانية القدرة، OTDR، تذاكر الأعطال، مؤشرات SLA، VLAN وطرفية أوامر.</p></div>
-<div class="tb noprint"><a class="btn" href="field.html">الفحص الميداني</a><button id="un" aria-label="تراجع">↶ تراجع</button><button id="re" aria-label="إعادة">↷ إعادة</button><details class="menu"><summary>الملف</summary><div><button id="save">💾 حفظ</button><button id="load">📂 تحميل</button><button id="exp">⬇ تصدير JSON</button><label class="btn">⬆ استيراد<input type="file" id="imp" accept=".json" hidden></label><button id="prt">📄 تقرير PDF</button></div></details><details class="menu"><summary>العرض</summary><div><button id="lg">🌐 EN</button><button id="th">🌓 المظهر</button><button id="hc">◐ تباين</button><button id="hl">❓ جولة</button></div></details></div></div></header>
-<nav class="tabs noprint" role="tablist" aria-label="الأقسام"><button data-tab="net" role="tab">الشبكة والتحكم</button><button data-tab="fiber" role="tab">الألياف والتشخيص</button><button data-tab="srv" role="tab">الخوادم وOSI</button><button data-tab="sec" role="tab">الأمان وQoS</button><button data-tab="mgmt" role="tab">الإدارة والتقارير</button></nav>
-<main>
-<div class="notice"><strong>تنبيه:</strong> هذه محاكاة برمجية تعليمية فقط، وليست فحصاً لشبكة حقيقية. لا تُرسل حزم فعلية، والقيم (زمن الاستجابة، القدرة الضوئية، OTDR، التكاليف) افتراضية محسوبة نظرياً.</div>
-<div class="layout">
-<section class="panel map">
-  <div class="heading"><h2>مخطط الشبكة</h2><div id="status" aria-live="polite"></div></div>
-  <div class="canvas" id="canvas"><svg id="links"></svg></div>
-  <div class="legend"><span class="g">ليف سليم</span><span class="c">نحاس</span><span class="a">تحذير</span><span class="r">منقطع</span></div>
-</section>
-<div class="results">
-<div class="card" data-t="net"><h3>مؤشرات الأداء</h3><div class="stats">
-      <div class="stat"><span>الحزم المرسلة</span><strong id="sent">0</strong></div>
-      <div class="stat"><span>الحزم الناجحة</span><strong id="succ">0</strong></div>
-      <div class="stat"><span>نسبة الفقد</span><strong id="loss">—</strong></div>
-      <div class="stat"><span>متوسط الاستجابة</span><strong id="lat">—</strong></div>
-      <div class="stat"><span>التوافر</span><strong id="av">—</strong></div>
-      <div class="stat"><span>SLA (99.9%)</span><strong id="sla">—</strong></div>
-      <div class="stat"><span>MTTR</span><strong id="mttr">—</strong></div>
-      <div class="stat"><span>MTBF</span><strong id="mtbf">—</strong></div>
-      <div class="stat"><span>التذاكر المفتوحة</span><strong id="tko">0</strong></div><div class="stat"><span>Jitter</span><strong id="jit">—</strong></div><div class="stat"><span>Throughput</span><strong id="thr">—</strong></div><div class="stat"><span>الأمان</span><strong id="sec">—</strong></div>
-    </div></div>
-<div class="card" data-t="fiber"><h3>ميزانية القدرة الضوئية للمسار المحدد</h3><table id="bud"></table>
-    <p class="help">Rx = Tx(+3 dBm) − (طول×التوهين + موصلات 0.5 dB×2 + لحامات 0.1 dB + سبليتر + عطل). الحساسية ‎−27 dBm.</p></div>
-<div class="card" data-t="fiber"><h3>التشخيص الميداني (قيم قياسية)</h3><table id="dg2"></table><div id="dgm" class="li"></div></div>
-<div class="card" data-t="fiber"><h3>قراءات الباور ميتر (طبيعي)</h3><table id="pmv"></table><div id="pmm" class="li"></div>
-    <details><summary>قيم مرجعية قياسية (ITU-T / TIA)</summary><table><tr><td>توهين SM 1310 / 1490 / 1550 nm</td><td>0.35 / 0.25 / 0.22 dB/km</td></tr><tr><td>توهين MM 850 / 1300 nm</td><td>3.0 / 1.0 dB/km</td></tr><tr><td>موصل (حد أقصى)</td><td>0.5 dB</td></tr><tr><td>لحام انصهاري</td><td>≤ 0.1 dB</td></tr><tr><td>سبليتر 1:2 / 1:4 / 1:8 / 1:16</td><td>3.5 / 7.2 / 10.5 / 13.8 dB</td></tr><tr><td>انعكاس UPC / APC</td><td>≤ −50 / ≤ −60 dB</td></tr><tr><td>موصل متسخ</td><td>≈ −35 dB</td></tr><tr><td>طرف مقطوع (Fresnel)</td><td>≈ −14 dB</td></tr><tr><td>GPON B+: Tx OLT</td><td>+1.5 … +5 dBm</td></tr><tr><td>حساسية / تشبع ONT</td><td>−27 / −8 dBm</td></tr><tr><td>قراءة الباور ميتر الطبيعية: مدخل السبليتر / عند ONT</td><td>−4…−11 / −12…−24 dBm</td></tr><tr><td>أقصى مسافة</td><td>20 km</td></tr></table></details></div>
-<div class="card" data-t="fiber"><h3>أثر OTDR للوصلة المحددة</h3><canvas id="ot" role="img" aria-label="أثر OTDR" width="600" height="150"></canvas><table id="oev"></table></div>
-<div class="card" data-t="net sec"><h3>زمن الاستجابة (آخر 40 حزمة)</h3><canvas id="lc" role="img" aria-label="زمن الاستجابة" width="600" height="110"></canvas></div>
-<div class="card" data-t="mgmt"><h3>مقارنة تكلفة تقديرية (ليف مقابل نحاس)</h3><table id="cost"></table></div>
-<div class="card" data-t="fiber"><h3>GPON وDBA</h3><table id="gp"></table></div>
-<div class="card" data-t="mgmt"><h3>جدوى الشبكة (CAPEX/OPEX/ROI)</h3><table id="biz"></table></div>
-<div class="card" data-t="mgmt"><h3>لوحة النتائج</h3><div id="sb" class="list"></div></div>
-<div class="card" data-t="fiber"><h3>لوحة ODF (كابل 12 ليفاً)</h3><div id="odf" class="odf"></div></div>
-<div class="card" data-t="fiber"><h3>خريطة مسار FTTH (مخطط) وقائمة المواد</h3><canvas id="mp" role="img" aria-label="خريطة مسار FTTH" width="600" height="280"></canvas><table id="bom"></table></div>
-<div class="card" data-t="srv"><h3>التوجيه الثابت وNAT وSTP</h3><div class="row"><button id="nat">NAT: مفعّل</button><p class="help">STP: الجذر = الراوتر</p></div><table id="rt"></table></div>
-<div class="card" data-t="srv"><h3>الطبقات السبع (OSI) — فحص طبقة بطبقة</h3>
-    <div class="row"><div><label for="svc">الخدمة</label><select id="svc"><option value="web">ويب (HTTP/S)</option><option value="dns">DNS</option><option value="dhcp">DHCP</option><option value="mail">بريد (SMTP)</option><option value="icmp">ping (ICMP)</option></select></div><p class="help">المصدر: «المُرسل» في لوحة التحكم. لـ ping يُستخدم «المستقبِل».</p></div>
-    <table id="osi"></table><div id="osis" class="li"></div></div>
-<div class="card" data-t="srv"><h3>مهمات الجهاز / الخادم المحدد</h3><div id="srv" class="li"></div></div>
-<div class="card" data-t="net"><h3>الهيكل: الفاتة ← السبلتر ← ONU ← الراوتر المنزلي ← الحاسوب</h3><div id="hier" class="li tree"></div><p class="help">اسحب الأجهزة لتغيير أماكنها. انقر على جهاز أو خط لتحديده.</p></div>
-</div>
-<aside class="panel noprint">
-  <div class="heading"><h2>لوحة التحكم</h2></div>
-  <div class="body">
-    
-    <details open data-t="net"><summary>إرسال الحزم</summary>
-      <div class="row"><div><label for="source">المُرسل</label><select id="source"></select></div><div><label for="target">المستقبِل</label><select id="target"></select></div></div>
-      <div class="field"><label for="count">عدد الحزم (1–20)</label><input id="count" type="number" min="1" max="20" value="5"></div>
-      <button class="primary" id="send">▶ إرسال الحزم</button></details>
-    <details open data-t="net fiber"><summary>الوصلة والجهاز</summary>
-      <div class="field"><label for="linkSel">الوصلة المحددة</label><select id="linkSel"></select></div>
-      <div class="row"><div><label for="len">الطول (km)</label><input id="len" type="number" min="0.01" max="20" step="0.01"></div><div><label for="sp">عدد اللحامات</label><input id="sp" type="number" min="0" max="20"></div></div>
-      <div class="row"><div><label for="col">لون الليف</label><select id="col"></select></div><div><label for="odfs">عبر ODF/FDB</label><select id="odfs"><option value="0">مباشر</option><option value="1">عبر ODF (+1 dB)</option></select></div></div>
-      <div class="field"><label for="fault">حالة الوصلة</label><select id="fault"><option value="ok">سليمة</option><option value="dirty">موصل متسخ (+3 dB)</option><option value="bend">انحناء (+1.5 dB)</option><option value="cut">مقطوعة</option></select></div>
-      <div class="row"><button class="red" id="cut">قطع الوصلة</button><button class="green" id="fix">إعادة الاتصال</button></div>
-      <div class="row"><button id="otdr">🔦 فحص OTDR</button><button id="pm">📶 قياس القدرة</button></div>
-      <div class="row"><button id="tog">تعطيل الجهاز</button><button id="lay">⇅ ترتيب تلقائي</button></div>
-      <div class="row"><div><label for="ak">إضافة تحت الجهاز المحدد</label><select id="ak"><option value="pc">حاسوب (تحت راوتر)</option><option value="hr">راوتر منزلي (تحت ONU)</option><option value="onu">ONU (تحت سبلتر)</option><option value="spl">سبلتر (تحت فاتة)</option><option value="fat">الفاتة (FAT)</option></select></div><div><label>&nbsp;</label><button id="add">➕ إضافة</button></div></div><button id="del" class="red" style="margin-bottom:10px">🗑 حذف الجهاز المحدد وما تحته</button></details>
-    <details data-t="fiber"><summary>معايير الليف والسبليتر</summary><div class="field"><label for="cls">تطبيق فئة ITU-T G.984.2</label><select id="cls"><option value="">اختر الفئة</option><option>B+</option><option>C+</option></select></div>
-      <div class="row"><div><label for="fib">نوع الليف / الطول الموجي</label><select id="fib"></select></div><div><label for="rat">نسبة السبليتر</label><select id="rat"><option value="2">1:2</option><option value="4">1:4</option><option value="8">1:8</option><option value="16">1:16</option></select></div></div><div class="row"><div><label for="c_tx">Tx للـ OLT (dBm)</label><input id="c_tx" type="number" step="0.1"></div><div><label for="c_sens">حساسية ONT (dBm)</label><input id="c_sens" type="number" step="0.1"></div></div><div class="row"><div><label for="c_ovl">نقطة التشبع (dBm)</label><input id="c_ovl" type="number" step="0.1"></div><p class="help">أدخل قيم ورقة مواصفات معداتك.</p></div><div class="row"><div><label for="wdm">التعايش WDM</label><select id="wdm"><option value="0">بدون</option><option value="1">GPON+XGS (‎+1.5 dB)</option></select></div><div></div></div></details>
-    <details data-t="mgmt"><summary>🎯 سيناريو تدريبي واختبار</summary>
-      <p class="help">يُخفى العطل ويُحدَّد خلال 120 ث. اختر الوصلة من القائمة أعلاه والنوع هنا.</p>
-      <div class="row"><button id="trs">بدء السيناريو</button><div><select id="dg"><option value="cut">قطع</option><option value="dirty">موصل متسخ</option><option value="bend">انحناء</option></select></div></div>
-      <div class="row"><button id="exs">اختبار كامل (5 أعطال)</button><button id="cert">🎓 شهادة PDF</button></div><div class="field"><label for="nm">اسم المتدرب</label><input id="nm" value="علي كامل ياسين"></div><div class="row"><button class="primary" id="trd">تأكيد التشخيص</button><div class="stat"><span>الوقت المتبقي</span><strong id="tm">—</strong></div></div></details>
-    <details data-t="fiber mgmt"><summary>GPON وDBA والجدوى</summary><div class="row"><div><label for="bw">عرض النطاق المتعاقد للجهاز المحدد (Mbps)</label><input id="bw" type="number" min="10" max="1000"></div><div><label for="dba">DBA</label><select id="dba"><option value="1">مفعّل</option><option value="0">معطّل</option></select></div></div><div class="row"><div><label for="fee">الاشتراك الشهري ($)</label><input id="fee" type="number" min="1"></div><div><label for="opx">OPEX لكل km ($/شهر)</label><input id="opx" type="number" min="0"></div></div></details>
-    <details data-t="sec"><summary>الأمان وQoS</summary><div class="field"><label for="qos">فئة الحركة</label><select id="qos"><option value="v">صوت (أولوية عالية)</option><option value="vi">فيديو</option><option value="d" selected>بيانات</option></select></div><div class="row"><div><label for="as">المصدر</label><select id="as"></select></div><div><label for="ad">الوجهة</label><select id="ad"></select></div></div><div class="row"><button id="aa">+ قاعدة حظر ACL</button><button id="fw">جدار ناري: معطّل</button></div><button id="atk" class="red">⚠ هجوم ONT مارق</button><div id="acl" class="list"></div></details>
-    <details data-t="mgmt"><summary>🛠 سيناريوهات ميدانية</summary><div class="field"><label for="fs">البلاغ</label><select id="fs"><option value="0">انقطاع بعد أعمال حفر</option><option value="1">بطء بعد صيانة صندوق التوزيع</option><option value="2">إشارة ضعيفة عند مشترك بعيد</option></select></div><button id="fsb" class="primary">بدء البلاغ</button> <label class="btn">استيراد سيناريو JSON<input type="file" id="fsi" accept=".json" hidden></label></details>
-    <details data-t="fiber"><summary>الافتراضات والحدود</summary><ul class="help"><li>النموذج: GPON بطول موجي 1310 nm صاعداً و1490 nm هابطاً، ويُعتمد الأسوأ.</li><li>قيم التوهين والموصلات واللحامات نموذجية، مع تفاوت ثابت لكل وصلة (موصل ±0.1 dB، لحام ±0.03 dB).</li><li>لا تُحاكى: التشتت، الاستقطاب، BER، المنطقة العمياء في OTDR.</li><li>قيم Tx والحساسية والتشبع قابلة للتعديل لإدخال مواصفات معداتك الفعلية.</li><li>النتائج تعليمية وليست بديلاً عن القياس الميداني.</li></ul></details>
-    <details open data-t="mgmt"><summary>تذاكر الأعطال (Incidents)</summary><div id="tk" class="list"></div></details>
-    <details data-t="srv"><summary>الطرفية (ping · trace · ip · vlan · nslookup · dhcp · curl)</summary>
-      <div id="tout" class="term"></div><input id="tin" dir="ltr" placeholder="help" autocomplete="off" autocapitalize="off"></details>
-    <details open><summary>سجل الأحداث</summary><div style="text-align:left"><button id="clear" class="sm">مسح</button> <button id="reset" class="sm">إعادة ضبط</button></div><div id="log" class="list" aria-live="polite"></div></details>
-  </div>
-</aside>
-</div>
-</main>
-<div id="tour" class="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tt"><div class="box"><h3 id="tt"></h3><p id="tp"></p><div class="row"><button id="tn" class="primary">التالي</button><button id="tx">تخطي</button></div></div></div>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
-<script src="js/engine.js"></script><script src="js/pdf.js"></script><script src="js/i18n.js"></script><script src="js/standards.js"></script><script src="js/app.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر شبكة CCNA / CCNP</title><style>
+:root{color-scheme:light dark;--bg:#f3f6f8;--p:#fff;--t:#142433;--m:#5b6b7a;--l:#cbd5de;--a:#036897;--ok:#2e8b57;--w:#c77700;--r:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1820;--p:#182430;--t:#e6eef5;--m:#9db0c0;--l:#34475a;--a:#4db8e8}}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.7 system-ui,Tahoma,sans-serif}
+main{max-width:980px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
+header{grid-column:1/-1}h1{margin:0;font-size:1.35rem}h2{font-size:1.1rem;margin:0 0 6px}p{margin:4px 0;color:var(--m)}
+section{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:12px;min-width:0}
+svg{width:100%;direction:ltr;font:11px system-ui}text{fill:var(--t);text-anchor:middle}
+.ln{stroke:var(--ok);stroke-width:2.5}.cu{stroke:var(--a)}.blk{stroke:var(--w);stroke-dasharray:6 5}.down{stroke:var(--r);stroke-dasharray:2 4}
+.n{cursor:pointer}.n rect{fill:var(--p);stroke:var(--a);stroke-width:2}.n.sel rect{stroke-width:4}.n.off rect{stroke:var(--r);opacity:.5}
+button{font:inherit;background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:5px 10px;margin:3px;cursor:pointer}
+button[aria-pressed=true]{background:var(--a);color:var(--p)}
+pre{direction:ltr;text-align:left;background:var(--bg);padding:10px;border-radius:8px;overflow:auto;font-size:12.5px}
+</style></head><body><main>
+<header><h1>مختبر شبكة CCNA / CCNP</h1><p>اضغط على أي جهاز لعرض دوره وإعداداته. محاكاة تعليمية فقط.</p></header>
+<section><h2>مخطط الشبكة</h2><svg id="s" viewBox="0 0 360 465" role="img" aria-label="مخطط الشبكة"></svg>
+<p>أخضر: Trunk أو وصلة موجّهة. أزرق: منفذ Access. برتقالي متقطع: محجوب بواسطة STP. أحمر: متعطل.</p>
+<h2>جرّب عطلاً</h2><div id="f"></div><p id="fx" aria-live="polite"></p></section>
+<section id="d" aria-live="polite"></section>
+</main><script>
+const N={isp:['ISP',180,28],r1:['R1',180,105],m1:['MLS1',85,200],m2:['MLS2',275,200],a1:['ASW1',85,310],a2:['ASW2',275,310],p1:['PC1 · V10',40,420],p2:['PC2 · V20',135,420],sv:['Server · V30',275,420]};
+const L=[['isp','r1'],['r1','m1','10.0.0.0/30',92,142],['r1','m2','10.0.0.4/30',268,142],['m1','m2','Po1 (LACP)',180,192],['a1','m1'],['a1','m2','',0,0,'blk'],['a2','m1','',0,0,'blk'],['a2','m2'],['a1','p1','',0,0,'cu'],['a1','p2','',0,0,'cu'],['a2','sv','',0,0,'cu']];
+L[6][5]='';L[7][5]='blk';
+const vlans=`vlan 10
+ name USERS
+vlan 20
+ name ACCOUNTING
+vlan 30
+ name SERVERS
+vlan 99
+ name MGMT`;
+function mls(i){const me=i+1,pr=i?100:110;return `hostname MLS${me}
+ip routing
+${vlans}
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,99 root ${i?'secondary':'primary'}
+ip access-list extended USERS_IN
+ deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
+ permit ip any any
+interface range g1/0/23-24
+ channel-group 1 mode active
+ no shutdown
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,99
+interface range g1/0/2-3
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,99
+interface g1/0/1
+ no switchport
+ ip address 10.0.0.${i?6:2} 255.255.255.252
+ ip ospf network point-to-point
+ no shutdown
+`+[10,20,30,99].map(v=>`interface vlan ${v}
+ ip address 192.168.${v}.${me+1} 255.255.255.0
+ standby version 2
+ standby ${v} ip 192.168.${v}.1
+ standby ${v} priority ${pr}
+ standby ${v} preempt${v<30?'\n ip helper-address 192.168.30.10':''}${v==10?'\n ip access-group USERS_IN in':''}
+ no shutdown`).join('\n')+`
+router ospf 1
+ router-id ${me+1}.${me+1}.${me+1}.${me+1}
+ passive-interface default
+ no passive-interface g1/0/1
+ no passive-interface vlan 99
+ network 10.0.0.0 0.0.0.7 area 0
+ network 192.168.0.0 0.0.255.255 area 0`}
+function asw(i){return `hostname ASW${i}
+${vlans}
+spanning-tree mode rapid-pvst
+ip dhcp snooping
+ip dhcp snooping vlan 10,20,30
+no ip dhcp snooping information option
+interface range g0/1-2
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,99
+ ip dhcp snooping trust
+${(i==1?[[1,10],[2,20]]:[[1,30]]).map(([p,v])=>`interface f0/${p}
+ switchport mode access
+ switchport access vlan ${v}
+ switchport port-security
+ spanning-tree portfast
+ spanning-tree bpduguard enable${v==30?'\n ip dhcp snooping trust':''}`).join('\n')}
+interface vlan 99
+ ip address 192.168.99.1${i} 255.255.255.0
+ no shutdown
+ip default-gateway 192.168.99.1
+ip domain-name lab.local
+username admin secret <YOUR-PASSWORD>
+crypto key generate rsa modulus 2048
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh`}
+const host=(v,s)=>[`جهاز في VLAN ${v} يأخذ عنوانه من DHCP عبر الـ relay. البوابة 192.168.${v}.1`,'IP addressing, DHCP, DNS, ping','Troubleshooting من الطرف إلى الطرف',`IP: DHCP\nSubnet: 192.168.${v}.0/24\nGateway: 192.168.${v}.1\nDNS: 192.168.30.10\n${s}`];
+const D={
+isp:['مزود الخدمة. العنوان 203.0.113.1/30 (عنوان توثيقي للمختبر).','Default route, WAN','eBGP (بديل متقدم للمسار الثابت)','interface g0/0\n ip address 203.0.113.1 255.255.255.252\n no shutdown'],
+r1:['راوتر الحافة: الخروج للإنترنت وترجمة العناوين.','Static default route, PAT, OSPF, ACL','OSPF path selection, eBGP, CoPP',`hostname R1
+interface g0/0
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ no shutdown
+interface g0/1
+ ip address 10.0.0.1 255.255.255.252
+ ip nat inside
+ ip ospf network point-to-point
+ no shutdown
+interface g0/2
+ ip address 10.0.0.5 255.255.255.252
+ ip nat inside
+ ip ospf network point-to-point
+ no shutdown
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.0.0.7 area 0
+ default-information originate
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+access-list 1 permit 192.168.0.0 0.0.255.255
+ip nat inside source list 1 interface g0/0 overload`],
+m1:['القلب/التوزيع الأساسي: STP root و HSRP active.','Inter-VLAN routing, EtherChannel, HSRP, Rapid PVST+','Collapsed core design, تصميم HA, OSPF',mls(0)],
+m2:['القلب/التوزيع الاحتياطي: يستلم عند فشل MLS1.','Inter-VLAN routing, EtherChannel, HSRP','HSRP preempt, redundancy, convergence',mls(1)],
+a1:['سويتش وصول للمستخدمين والمحاسبة.','VLAN, Trunk, Port security, DHCP snooping, SSH','RSTP tuning, 802.1X, AAA',asw(1)],
+a2:['سويتش وصول للخادم.','VLAN, Trunk, PortFast, BPDU Guard','RSTP, حماية طبقة الوصول',asw(2)],
+p1:host(10,'الوصول إلى VLAN 20 محظور بـ ACL'),p2:host(20,'لا يتواصل مع VLAN 10 لأن ردوده محظورة'),
+sv:['خادم DHCP و DNS و Web بعنوان ثابت.','DHCP, DNS, HTTP','Network services, مراقبة Syslog/SNMP','IP: 192.168.30.10/24\nGateway: 192.168.30.1\nDHCP pool 10: 192.168.10.0/24, gw .10.1\nDHCP pool 20: 192.168.20.0/24, gw .20.1']};
+const F=[['سليم',[],[],''],
+['تعطل MLS1',['m1'],[],'يصبح MLS2 هو STP root و HSRP active، وتُفتح وصلتا ASW1 و ASW2 مع MLS2. التحقق: show standby brief'],
+['قطع ASW1 ← MLS1',[],[4],'يتحول منفذ ASW1 المحجوب نحو MLS2 إلى Forwarding. تبقى البوابة MLS1 عبر Po1. التحقق: show spanning-tree'],
+['قطع R1 ← MLS1',[],[1],'يتعلم MLS1 المسار عبر MLS2 (VLAN 99) بواسطة OSPF. التحقق: show ip route ospf'],
+['تعطل R1',['r1'],[],'ينقطع الإنترنت (نقطة فشل وحيدة). يبقى التوجيه الداخلي بين VLANs عاملاً.']];
+let cur='m1',k=0;
+function draw(){const[,off,cut]=F[k];
+let h=L.map(([a,b,t,x,y,c],i)=>{const A=N[a],B=N[b];let cl=c||'';
+if(k==1&&(i==5||i==7))cl='';if(k==2&&i==5)cl='';
+if(off.includes(a)||off.includes(b)||cut.includes(i))cl='down';
+return `<line class="ln ${cl}" x1="${A[1]}" y1="${A[2]}" x2="${B[1]}" y2="${B[2]}"/>`+(i==3?`<line class="ln ${cl}" x1="85" y1="206" x2="275" y2="206"/>`:'')+(t?`<text x="${x}" y="${y}">${t}</text>`:'')}).join('');
+h+=Object.entries(N).map(([id,[n,x,y]])=>`<g class="n ${id==cur?'sel':''} ${off.includes(id)?'off':''}" data-id="${id}" tabindex="0" role="button"><rect x="${x-40}" y="${y-18}" width="80" height="36" rx="${id=='r1'?18:5}"/><text x="${x}" y="${y+4}">${n}</text></g>`).join('');
+s.innerHTML=h;
+const[role,a,p,cfg]=D[cur];
+d.innerHTML=`<h2>${N[cur][0]}</h2><p>${role}</p><p><b>CCNA:</b> ${a}</p><p><b>CCNP:</b> ${p}</p><pre></pre>`;d.querySelector('pre').textContent=cfg;
+f.innerHTML=F.map((q,i)=>`<button data-k="${i}" aria-pressed="${i==k}">${q[0]}</button>`).join('');fx.textContent=F[k][3]}
+function pick(e){const g=e.target.closest('.n');if(g){cur=g.dataset.id;draw()}}
+s.onclick=pick;s.onkeydown=e=>{if(e.key=='Enter')pick(e)};
+f.onclick=e=>{if(e.target.dataset.k){k=+e.target.dataset.k;draw()}};
+draw();
+</script></body></html>
