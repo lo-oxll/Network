@@ -6,6 +6,6 @@
  "license": "MIT",
  "scripts": {
   "test": "node --test",
-  "check": "node --check engine.js && node --check pdf.js && node --check i18n.js && node --check app.js && node --check sw.js"
+  "check": "node --check js/engine.js && node --check js/pdf.js && node --check js/i18n.js && node --check js/app.js && node --check sw.js"
  }
 }

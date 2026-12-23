@@ -31,7 +31,7 @@ Serve over HTTPS (GitHub Pages) to install on a phone; it then works offline.
 Dispersion, polarization, BER, OTDR dead zone, real vendor behaviour.
 
 ## Structure
-`engine.js` calculations/validation · `pdf.js` PDF writer · `i18n.js` AR/EN · `app.js` UI · `test/` node:test · `.github/workflows/` CI + Pages.
+`index.html` · `css/` styles · `js/` app, engine (calculations), pdf, i18n · `icons/` · `test/` · `scenarios/` · `docs/` · `.github/workflows/`.
 
 ## License
 MIT. See `LICENSE`. Case study: `docs/case-study.md`.
