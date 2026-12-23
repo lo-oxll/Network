@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>فحص القبول الميداني FTTH</title>
+<link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="hd"><div><h1>فحص القبول الميداني FTTH</h1><p>GPON B+ وC+ بقياساتك الفعلية.</p></div><a class="btn noprint" href="index.html">المحاكي التدريبي</a></div></header>
+<main class="field-page">
+<form id="f" class="card">
+<h3>بيانات الموقع</h3>
+<div class="row"><label>المشترك أو رقم التذكرة<input name="site" required maxlength="80"></label><label>اسم الفني<input name="tech" required maxlength="60"></label></div>
+<div class="row"><label>فئة البصريات<select name="cls"><option>B+</option><option>C+</option></select></label><label>الطول (km)<input name="km" type="number" step="0.001" min="0" required></label></div>
+<div class="row"><label>عدد اللحامات<input name="splices" type="number" min="0" step="1" required></label><label>أزواج الموصلات<input name="connectors" type="number" min="0" step="1" required></label></div>
+<div class="row"><label>أقصى فقد للسبليترات (dB، من ورقة المواصفات)<input name="splitter" type="number" min="0" step="0.1" required></label><label>هامش الصيانة المطلوب (dB)<input name="margin" type="number" min="0" step="0.1" value="3" required></label></div>
+<h3>القياسات (dBm)</h3>
+<div class="row"><label>خرج OLT عند 1490<input name="oltTx" type="number" step="0.01" required></label><label>استقبال ONT عند 1490<input name="ontRx" type="number" step="0.01" required></label></div>
+<div class="row"><label>خرج ONT عند 1310 (اختياري)<input name="ontTx" type="number" step="0.01"></label><label>استقبال OLT عند 1310 (اختياري)<input name="oltRx" type="number" step="0.01"></label></div>
+<button class="primary" type="submit">قيّم الوصلة</button>
+</form>
+<section class="card" aria-live="polite"><h3>النتيجة</h3><div id="out"><p>أدخل القياسات ثم اضغط «قيّم الوصلة».</p></div><button id="print" class="noprint" type="button" hidden>طباعة أو حفظ PDF</button>
+<p class="help">الحدود: ITU-T G.984.2 للقدرة وفقد ODN، وTIA-568.3 للحدود القصوى (0.5 dB/km خارجي، لحام 0.3، موصل 0.75). هامش الصيانة قرار تشغيلي. راجع عقد المشغّل والإصدار النافذ من المعيار. هذه الأداة لا تمنح شهادة اعتماد.</p></section>
+<section class="card noprint"><h3>السجل المحفوظ في هذا الجهاز</h3><div id="hist" class="list"></div><div class="row"><button id="csv" type="button">تصدير CSV</button><button id="wipe" type="button" class="red">مسح السجل</button></div></section>
+</main>
+<script src="js/standards.js"></script><script src="js/field.js"></script>
+</body>
+</html>
