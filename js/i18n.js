@@ -6,6 +6,7 @@ Object.assign(EN,{"الشبكة والتحكم": "Network & control", "الأل�
 Object.assign(EN,{"قراءات الباور ميتر (طبيعي)": "Power meter readings (normal)", "قراءة الباور ميتر الطبيعية: مدخل السبليتر / عند ONT": "Normal power-meter readings: splitter input / at ONT"});
 Object.assign(EN,{"الفاتة (FAT)": "FAT", "الفاتة": "FAT", "سبلتر": "Splitter", "راوتر منزلي": "Home router", "حاسوب (تحت راوتر)": "PC (under router)", "راوتر منزلي (تحت ONU)": "Home router (under ONU)", "ONU (تحت سبلتر)": "ONU (under splitter)", "سبلتر (تحت فاتة)": "Splitter (under FAT)", "إضافة تحت الجهاز المحدد": "Add under selected device", "➕ إضافة": "➕ Add", "🗑 حذف الجهاز المحدد وما تحته": "🗑 Delete selected device and its children", "⇅ ترتيب تلقائي": "⇅ Auto layout", "الهيكل: الفاتة ← السبلتر ← ONU ← الراوتر المنزلي ← الحاسوب": "Hierarchy: FAT ← Splitter ← ONU ← Home router ← PC", "الفاتات (FAT)": "FATs", "السبلترات": "Splitters", "وحدات ONU": "ONU units", "الراوترات المنزلية": "Home routers", "الحاسبات": "PCs"});
 Object.assign(EN,{"الملف":"File","العرض":"View","مؤشرات الأداء":"Performance","ليف سليم":"Healthy fiber","نحاس":"Copper","منقطع":"Down"});
+Object.assign(EN,{"الفحص الميداني":"Field test","تطبيق فئة ITU-T G.984.2":"Apply ITU-T G.984.2 class","اختر الفئة":"Choose class"});
 const KEYS=Object.keys(EN).sort((a,b)=>b.length-a.length),TT=s=>KEYS.reduce((x,k)=>x.split(k).join(EN[k]),s);
 return{EN,TT};
 });

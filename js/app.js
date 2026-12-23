@@ -398,6 +398,7 @@ $('fsb').onclick=()=>{
   if(sc.pre)sc.pre(S.L[sc.k]);setFault(sc.k,sc.f,1);S.tr={k:sc.k,f:sc.f,t:Date.now(),w:0,n:sc.t};
   log('بلاغ جديد',sc.c,false,1);log('المطلوب','حدّد الوصلة ونوع العطل، ثم اضغط «تأكيد التشخيص» في قسم السيناريو التدريبي.',true);update();
 };
+$('cls').onchange=e=>{const c=STD.CLASSES[e.target.value];if(!c)return;S.cfg={...S.cfg,tx:c.oltTx[0],sens:c.ontRx[0],ovl:c.ontRx[1]};log('المعدات',`ITU-T G.984.2 ${e.target.value}`,true);e.target.value='';update()};
 ['tx','sens','ovl'].forEach(k=>{$('c_'+k).onchange=e=>{const v=parseFloat(e.target.value),c=S.cfg;
   if(!isFinite(v)||v<-60||v>20)return log('المعدات','قيمة غير صالحة.',false);
   const n={...c,[k]:v};if(n.sens>=n.ovl)return log('المعدات','الحساسية يجب أن تكون أقل من نقطة التشبع.',false);S.cfg=n;update()}});
