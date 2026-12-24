@@ -12,7 +12,7 @@ svg{width:100%;direction:ltr;font:11px system-ui}text{fill:var(--t);text-anchor:
 button{font:inherit;background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:5px 10px;margin:3px;cursor:pointer}
 button[aria-pressed=true]{background:var(--a);color:var(--p)}
 pre{direction:ltr;text-align:left;background:var(--bg);padding:10px;border-radius:8px;overflow:auto;font-size:12.5px}
-</style></head><body><main>
+select{font:inherit;background:var(--bg);color:var(--t)}</style></head><body><main>
 <header><h1>مختبر شبكة CCNA / CCNP</h1><p>اضغط على أي جهاز لعرض دوره وإعداداته. محاكاة تعليمية فقط.</p></header>
 <section><h2>مخطط الشبكة</h2><svg id="s" viewBox="0 0 360 465" role="img" aria-label="مخطط الشبكة"></svg>
 <p>أخضر: Trunk أو وصلة موجّهة. أزرق: منفذ Access. برتقالي متقطع: محجوب بواسطة STP. أحمر: متعطل.</p>
@@ -282,5 +282,65 @@ bs.forEach((x,j)=>x.onclick=()=>{const right=opts[j]===ok;if(right)score++;bs.fo
 nx.onclick=()=>{i++;show()}})()}
 V[5]=menu;
 nav.insertAdjacentHTML('beforeend','<button data-t="5" aria-pressed="false">الاختبارات</button>');
+</script>
+<script>
+I.push(['IPv4 و Subnetting',`العنوان 32 بتاً في 4 خانات\nعدد الأجهزة = 2^(بتات الجهاز) - 2\nمثال /26: قفزة 64، الشبكات 0,64,128,192`],
+['TCP و UDP',`TCP: مصافحة SYN ثم SYN-ACK ثم ACK، وإعادة إرسال المفقود\nUDP: بلا جلسة، مناسب للصوت والفيديو`],
+['كيف يعمل السويتش',`يتعلم MAC المصدر مع المنفذ\nيمرر للوجهة المعروفة، ويغرق المجهولة والـ Broadcast داخل VLAN`],
+['كيف يعمل الراوتر',`يختار أطول بادئة مطابقة\nيغير عناوين MAC في كل قفزة ويبقي IP (دون NAT)\nيقلل TTL بمقدار 1`],
+['EIGRP و BGP',`EIGRP: خوارزمية DUAL، مسار Successor وبديل Feasible Successor\nBGP: يربط الأنظمة المستقلة على TCP 179، eBGP بينها و iBGP داخلها`],
+['VPN و QoS',`Site-to-site بين الفروع، و Remote access للمستخدم\nIPsec: تشفير وسلامة ومصادقة\nQoS: تصنيف، وسم DSCP، طوابير، Policing و Shaping\nالصوت يوسم عادة EF (46)`],
+['اللاسلكي',`SSID اسم الشبكة، BSSID عنوان نقطة الوصول\nCSMA/CA لتجنب التصادم\nWLC يدير نقاط الوصول عبر CAPWAP`],
+['أمن الشبكات',`CIA: السرية والسلامة والتوافر\nهجمات: Phishing, DoS, Spoofing, Man-in-the-middle\nدفاعات: Firewall, ACL, MFA, DHCP Snooping, DAI`],
+['الأتمتة',`REST: GET قراءة، POST إنشاء، PUT/PATCH تعديل، DELETE حذف\nأدوات: Ansible, Terraform\nصيغ: JSON, YAML, XML`],
+['FTTH و GPON',`OLT في المقسم، ثم ألياف ومقسمات خاملة، ثم ONT عند المشترك\nالتنزيل 2.488Gbps على 1490nm، والرفع 1.244Gbps على 1310nm\nالقدرة المستقبلة = قدرة الإرسال - مجموع الفقد`]);
+const old=QZ['CCNA 200-301'];delete QZ['CCNA 200-301'];
+const D11={'أساسيات الشبكة (20%)':[old[0],...rows(`أي طوبولوجيا شائعة للمباني الصغيرة؟|Two-tier (Collapsed core)|Ring فقط|Bus|Full mesh لكل الأجهزة|تدمج القلب مع التوزيع
+أي عنوان IPv6 من نوع Link-local؟|FE80::1|2001:db8::1|FF02::1|FD00::1|يبدأ من FE80::/10
+ما ناقل الألياف المناسب للمسافات الطويلة؟|Single-mode|Multi-mode|Cat6|Coaxial|قلبه أضيق وتشتته أقل`)],
+'الوصول للشبكة (20%)':[old[3],old[4],old[7],...rows(`ما وظيفة Native VLAN على 802.1Q؟|حمل الإطارات غير الموسومة|تشفير الإطارات|إدارة STP فقط|منع الحلقات|يجب تطابقها على طرفي الوصلة`)],
+'اتصال IP (25%)':[old[1],old[2],...rows(`ما هو Floating static route؟|مسار ثابت بـ AD أعلى كاحتياط|مسار يتغير عشوائياً|مسار من OSPF|مسار بلا Next hop|يظهر عند سقوط المسار الأساسي
+على شبكة Ethernet، من يصبح DR في OSPF عند أول انتخاب؟|أعلى Priority ثم أعلى Router ID|أقل Router ID|أقل MAC|أسرع جهاز|Priority صفر لا يشارك
+ما وظيفة HSRP؟|توفير بوابة افتراضية احتياطية|توزيع العناوين|منع حلقات الطبقة الثانية|ترجمة العناوين|يتشارك جهازان عنواناً افتراضياً`)],
+'خدمات IP (10%)':[old[6],old[8]],
+'أساسيات الأمن (15%)':[old[5],old[9],...rows(`ما الذي يعتمد عليه Dynamic ARP Inspection عادة؟|جدول DHCP Snooping|جدول التوجيه|STP|NTP|يقارن ARP بربط IP مع MAC`)],
+'الأتمتة والبرمجة (10%)':rows(`أي طلب HTTP يستخدم لقراءة البيانات؟|GET|POST|DELETE|PUT|القراءة لا تغير المورد
+ما الميزة الأساسية للمتحكم في SDN؟|إدارة مركزية لمستوى التحكم|استبدال الكابلات|إلغاء عناوين IP|زيادة سرعة المنافذ|يتصل بالأجهزة عبر Southbound API`)};
+const rest={...QZ};for(const k in QZ)delete QZ[k];
+QZ['CCNA شامل']=Object.values(D11).flat();
+for(const k in D11)QZ['CCNA: '+k]=D11[k];
+Object.assign(QZ,rest);names.splice(0,names.length,...Object.keys(QZ));
+
+const SP={'بدون':0,'1:2':3.5,'1:4':7.2,'1:8':10.5,'1:16':13.8,'1:32':17.1,'1:64':20.5};
+function ftth(){const sel=(id,v)=>`<select id="${id}">${Object.keys(SP).map(k=>`<option ${k==v?'selected':''}>${k}</option>`).join('')}</select>`,num=(id,l,v)=>`<p>${l} <input id="${id}" type="number" step="any" min="0" value="${v}"></p>`;
+kb.innerHTML='<h2>محاكاة FTTH (GPON Class B+)</h2><p>الاتجاه <select id="dir"><option value="d">تنزيل 1490nm</option><option value="u">رفع 1310nm</option></select></p>'+num('km','طول الليف (km)',5)+`<p>المقسم الأول ${sel('s1','1:4')} المقسم الثاني ${sel('s2','1:8')}</p>`+num('co','عدد الكونكترات (0.5dB)',4)+num('sp','عدد اللحامات (0.1dB)',6)+'<p>العطل <select id="ft"><option value="0">لا يوجد</option><option value="3">انثناء حاد (+3dB)</option><option value="2">كونكتر متسخ (+2dB)</option><option value="x">قطع الليف</option></select></p><pre></pre><p>القيم تقديرية للتعليم؛ قِس بجهاز Power Meter واتبع مواصفات أجهزتك.</p>';
+const g=i=>kb.querySelector('#'+i),out=kb.querySelector('pre');
+const run=()=>{const up=g('dir').value=='u',tx=up?2:3,min=up?-28:-27,n=i=>Math.max(0,+g(i).value||0);
+if(g('ft').value=='x'){out.textContent='لا توجد إشارة (LOS). حدد موقع القطع بـ OTDR.';return}
+const st=[['كونكترات',n('co')*.5],['المقسم الأول',SP[g('s1').value]],['الألياف',n('km')*(up?.35:.25)],['المقسم الثاني',SP[g('s2').value]],['اللحامات',n('sp')*.1],['العطل',+g('ft').value]];
+let p=tx,loss=0,t=`إرسال ${up?'ONT':'OLT'}: ${tx} dBm\n`;for(const[l,v]of st){p-=v;loss+=v;t+=`${l}: -${v.toFixed(2)} dB  ← ${p.toFixed(2)} dBm\n`}
+out.textContent=t+`\nالفقد الكلي: ${loss.toFixed(2)} dB\nالمستقبلة عند ${up?'OLT':'ONT'}: ${p.toFixed(2)} dBm\nالهامش: ${(p-min).toFixed(2)} dB\n`+(p<min?'❌ الإشارة أضعف من الحساسية':p>-8?'❌ الإشارة أقوى من اللازم (Overload)':p-min<3?'⚠️ تعمل بهامش ضعيف':'✅ ضمن الحدود')};
+kb.querySelectorAll('input,select').forEach(e=>e.oninput=run);run()}
+V[6]=ftth;
+nav.insertAdjacentHTML('beforeend','<button data-t="6" aria-pressed="false">محاكاة FTTH</button>');
+</script>
+<script>
+/* العنوان|نظري|عملي|مشكلة واقعية|الحل|متى تنتقل */
+const P=rows(`الأساسيات|الشبكة أجهزة تتبادل البيانات. كل طبقة في OSI لها وظيفة، وتشخيص الأعطال يبدأ عادة من الكابل صعوداً.|على حاسوبك: ipconfig /all ثم ping للبوابة ثم لعنوان خارجي ثم لاسم موقع.|"الإنترنت لا يعمل" لكن ping إلى 8.8.8.8 ينجح.|المشكلة غالباً في DNS. افحص nslookup وإعداد خادم DNS.|تشرح الفرق بين MAC و IP
+العناوين و Subnetting|القناع يحدد هل الوجهة محلية (ARP مباشرة) أم تمر عبر البوابة.|قسّم 192.168.1.0/24 إلى 4 شبكات ثم تحقق بالحاسبة.|طابعة بعنوان ثابت تختفي أحياناً.|تعارض مع عنوان يوزعه DHCP. استخدم Reservation أو أخرج العنوان من النطاق.|تحسب الشبكة والـ Broadcast دون حاسبة
+الكابلات والألياف|النحاس حتى 100m. الألياف للمسافات الأطول ولا تتأثر بالتداخل الكهرومغناطيسي.|اصنع كابل T568B وافحصه. جرّب محاكاة FTTH.|وصلة 1G تعمل بسرعة 100M.|1000BASE-T يحتاج الأزواج الأربعة. افحص النهايات واستبدل الكابل.|تحدد الكابل المناسب لكل مسافة
+السويتش و VLAN|VLAN تفصل الأقسام منطقياً، و Trunk ينقلها بين السويتشات.|طبّق إعدادات ASW1 ثم تجربة VLAN و Trunk.|VLAN جديدة تعمل على سويتش ولا تعمل على الآخر.|أنشئها على السويتشين وأضفها إلى allowed بالأمر switchport trunk allowed vlan add. حذف كلمة add يستبدل القائمة كلها.|تبني VLAN و Trunk من الذاكرة
+الحلقات والتكرار|وصلتان بين السويتشات دون STP تسببان Broadcast storm. EtherChannel يدمجهما.|تجربتا STP و EtherChannel.|الشبكة كلها بطيئة فجأة وأضواء المنافذ تومض بشدة.|ابحث عن حلقة، وغالباً سويتش صغير أضافه أحدهم. افصله وفعّل BPDU Guard.|تتوقع المنفذ المحجوب قبل أن تنظر
+التوجيه|الراوتر يحتاج مساراً للذهاب وآخر للعودة.|تجربتا OSPF و Static Route.|ping يخرج من فرع ولا يعود.|مسار العودة مفقود في الطرف الآخر. افحص show ip route على الراوترين.|تقرأ جدول التوجيه بثقة
+DHCP و DNS و NAT|DHCP يعطي الإعدادات، DNS يحل الأسماء، NAT يخرج العناوين الخاصة.|تجربتا DHCP Relay و PAT.|قسم كامل يأخذ 169.254.x.x.|افحص ip helper-address وامتلاء النطاق و DHCP Snooping trust.|تتبع رحلة طلب موقع كاملة
+اللاسلكي|الإشارة وسط مشترك: التداخل وعدد المستخدمين يؤثران على السرعة.|افحص القنوات حولك بتطبيق Wi-Fi analyzer.|الإشارة قوية لكن الاتصال بطيء.|افحص ازدحام القناة والتداخل، واستخدم 5GHz وقلل عرض القناة في الأماكن المزدحمة.|تختار مكان وقناة نقطة الوصول
+الأمن والإدارة|أقل صلاحية ممكنة، تشفير، تحديث، وسجلات.|فعّل SSH و Port Security، وجرّب ACL.|طُبقت ACL فانقطع كل شيء.|يوجد deny ضمني. راجع الترتيب، وقبل التعديل عن بعد استخدم reload in 10 ثم reload cancel عند النجاح.|تؤمّن سويتشاً جديداً
+العمل في الواقع|وثّق المخطط والعناوين، وخذ نسخة احتياطية، وخطط للرجوع قبل أي تغيير.|اكتب توثيقاً لشبكة المشروع، واحفظ الإعداد: copy running-config startup-config.|بعد انقطاع الكهرباء عاد السويتش بإعدادات قديمة.|لم يُحفظ running-config. احفظه واحتفظ بنسخة خارج الجهاز.|تكتب تقرير عطل: الأعراض، السبب، الحل، الوقاية`);
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('path')||'[]'))}catch{}
+V[7]=()=>{kb.innerHTML='<h2>مسار التعلم</h2><p id="pg"></p>'+P.map(([t,th,pr,q,a,c],i)=>det(`${i+1}. ${t}`,`<p><b>نظري:</b> ${th}</p><p><b>عملي:</b> <bdi>${pr}</bdi></p><p><b>من الواقع:</b> ${q}</p>${det('فكّر ثم اكشف الحل',`<p>${a}</p>`)}<p><label><input type="checkbox" style="width:auto" data-i="${i}" ${done.has(i)?'checked':''}> أتقنتها: ${c}</label></p>`)).join('');
+const up=()=>kb.querySelector('#pg').textContent=`أنجزت ${done.size} من ${P.length}`;up();
+kb.querySelectorAll('[data-i]').forEach(b=>b.onchange=()=>{b.checked?done.add(+b.dataset.i):done.delete(+b.dataset.i);try{localStorage.setItem('path',JSON.stringify([...done]))}catch{}up()})};
+nav.insertAdjacentHTML('afterbegin','<button data-t="7" aria-pressed="false">ابدأ من هنا</button>');
+nav.firstElementChild.click();
 </script>
 </body></html>
